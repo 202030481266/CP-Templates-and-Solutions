@@ -1,23 +1,14 @@
 #include <bits/stdc++.h.>
 using namespace std;
 
-
-class Solution {
-public:
-    bool canAliceWin(int n) {
-        if (n < 10) return false;
-        int x = 10;
-        int flag = 0;
-        while (true) {
-            if (n >= x) {
-                n -= x;
-                --x;
-            }
-            else {
-                return flag ? true : false;
-            }
-            flag ^= 1;
-        }
-        return true;
+void bruteforce() {
+    for (int i = 0; i < 32; ++i) {
+        cout << bitset<5>(i) << '\n';
     }
-};
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    bruteforce();
+}
