@@ -5,29 +5,29 @@ static constexpr int mod = 1e9 + 7;
 
 class Solution {
 public:
-    int minimumBuckets(string hamsters) {
-        int n = hamsters.size();
-        if (n == 1) {
-            if (hamsters[0] == 'H') return -1;
-            return 0;
-        }
-        int ans = 0;
-        for (int i = 0; i < n; ++i) {
-            if (hamsters[i] == 'H') {
-                if (i - 1 >= 0 && hamsters[i - 1] == 'F') continue;
-                if (i + 1 < n && hamsters[i + 1] == '.') {
-                    hamsters[i + 1] = 'F';
-                    ++ans;
-                    ++i;
-                }
-                else if (i - 1 >= 0 && hamsters[i - 1] == '.') {
-                    hamsters[i - 1] = 'F';
-                    ++ans;
-                }
-                else return -1;
+    bool canMakeSubsequence(string s, string t) {
+        int n = s.size(), m = t.size();
+        vector<int> a(n, -1);
+        int p = 0;
+        for (int i = 0; i < m && p < n; ++i) {
+            if (t[i] == s[p]) {
+                a[p] = i;
+                ++p;
             }
         }
-        return ans;
+        p = n - 1;
+        vector<int> b(n, -1);
+        for (int i = m - 1; i >= 0 && p >= 0; --i) {
+            if (t[i] == s[p]) {
+                b[p] = i;
+                --p;
+            }
+        }
+        if (a[n - 1] != -1 || n == 1 || b[1] > 0 || a[n - 2] != -1 && a[n - 2] < m - 1) return true;
+        for (int i = 0; i + 2 < n; ++i) {
+            if (a[i] != -1 && b[i + 2] != -1 && a[i] + 1 < b[i + 2]) return true;
+        }
+        return false;
     }
 };
 
@@ -36,8 +36,8 @@ int main() {
     cin.tie(nullptr);
     auto sol = Solution();
 
-    auto samples = vector<string>{"H..H", ".H.H.", ".HHH."};
-    for (auto sam : samples) {
-        cout << sol.minimumBuckets(sam) << endl;
-    }
+    auto sample1 = vector<string>{"cat", "chat"};
+    auto sample2 = vector<string>{"plane", "apple"};
+    cout << sol.canMakeSubsequence(sample1[0], sample1[1]) << endl;
+    cout << sol.canMakeSubsequence(sample2[0], sample2[1]) << endl;
 }
